@@ -9,7 +9,7 @@ spec:
   source:
     repoURL: https://charts.jenkins.io
     chart: jenkins
-    targetRevision: 5.8.86
+    targetRevision: 5.8.87
     helm:
       values: |
         controller:
