@@ -8,11 +8,14 @@ spec:
   project: default
   source:
     repoURL: https://charts.jenkins.io
-    chartName: jenkins
+    chart: jenkins
     targetRevision: 5.8.86
     helm:
       values: |
         controller:
+          admin:
+            username: "admin"
+            password: "jenkinspass"
           ingress:
             enabled: true
             hostName: "jenkins.local"
@@ -20,7 +23,6 @@ spec:
             annotations:
               cert-manager.io/cluster-issuer: "selfsigned-issuer"
           serviceType: ClusterIP
-          adminPassword: "jenkinspass"
         persistence:
           enabled: true
           size: "2Gi"
