@@ -1,0 +1,35 @@
+# apps/jenkins-app.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: jenkins
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://charts.jenkins.io
+    chartName: jenkins
+    targetRevision: 5.8.86
+    helm:
+      values: |
+        controller:
+          ingress:
+            enabled: true
+            hostName: "jenkins.local"
+            ingressClassName: "nginx"
+            annotations:
+              cert-manager.io/cluster-issuer: "selfsigned-issuer"
+          serviceType: ClusterIP
+          adminPassword: "jenkinspass"
+        persistence:
+          enabled: true
+          size: "2Gi"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: jenkins
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true

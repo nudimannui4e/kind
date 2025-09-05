@@ -9,7 +9,7 @@ spec:
       repoURL: http://gitea-http.gitea.svc.cluster.local:3000/admin/kind.git
       revision: HEAD
       directories:
-      - path: argocd-applications/*
+      - path: apps/*
   template:
     metadata:
       name: '{{path.basename}}'
