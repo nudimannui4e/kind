@@ -1,0 +1,41 @@
+namespace: "gitea"
+
+ingress:
+  enabled: true
+  className: nginx
+  hostname: gitea.local
+  annotations:
+    cert-manager.io/cluster-issuer: selfsigned-issuer
+  tls: true
+
+service:
+  http:
+    type: ClusterIP
+  ssh:
+    type: ClusterIP
+
+ingress:
+  enabled: true
+  hosts:
+    - host: gitea.local
+
+gitea:
+  config:
+    server:
+      DOMAIN: gitea.local
+      ROOT_URL: https://gitea.local/
+      SSH_DOMAIN: gitea.local
+  admin:
+    username: admin
+    password: giteapass # change it
+  APP_NAME: "Gitea in kind"
+  RUN_MODE: dev
+
+postgresql-ha:
+  enabled: false
+
+postgresql:
+  enabled: true
+  primary:
+    persistence:
+      size: 2Gi
