@@ -1,0 +1,14 @@
+controller:
+  admin:
+    username: "admin"
+    password: "jenkinspass"
+  ingress:
+    enabled: true
+    hostName: "jenkins.local"
+    ingressClassName: "nginx"
+    annotations:
+      cert-manager.io/cluster-issuer: "selfsigned-issuer"
+  serviceType: ClusterIP
+persistence:
+  enabled: true
+  size: "2Gi"

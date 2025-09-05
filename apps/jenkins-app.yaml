@@ -7,7 +7,9 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://charts.jenkins.io
+    repoURL: http://gitea-http.gitea.svc.cluster.local:3000/admin/kind.git
+    targetRevision: HEAD
+    path: helm-charts/jenkins
     chart: jenkins
     targetRevision: 5.8.86
     helm:
