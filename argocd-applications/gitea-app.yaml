@@ -1,0 +1,58 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gitea
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: default
+  source:
+    repoURL: https://gitea.local/kubernetes/kind.git
+    targetRevision: HEAD
+    path: helm-charts/gitea
+    helm:
+      values: |
+        namespace: "gitea"
+        ingress:
+          enabled: true
+          className: nginx
+          hostname: gitea.local
+          annotations:
+            cert-manager.io/cluster-issuer: selfsigned-issuer
+          tls: true
+        service:
+          http:
+            type: ClusterIP
+          ssh:
+            type: ClusterIP
+        ingress:
+          enabled: true
+          hosts:
+            - host: gitea.local
+        gitea:
+          config:
+            server:
+              DOMAIN: gitea.local
+              ROOT_URL: https://gitea.local/
+              SSH_DOMAIN: gitea.local
+          admin:
+            username: admin
+            password: giteapass # change it
+        postgresql-ha:
+          enabled: false
+        postgresql:
+          enabled: true
+          primary:
+            persistence:
+              size: 2Gi
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitea
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true

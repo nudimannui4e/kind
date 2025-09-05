@@ -28,8 +28,6 @@ gitea:
   admin:
     username: admin
     password: giteapass # change it
-  APP_NAME: "Gitea in kind"
-  RUN_MODE: dev
 
 postgresql-ha:
   enabled: false
