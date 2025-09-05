@@ -41,4 +41,11 @@ kubectl create ns gitea
 helm -n gitea install gitea . -f values-kind.yaml
 ```
 
+Install ArgoCD
+```bash
+k create ns argocd
+helm -n argocd install argocd . -f values-kind.yaml
+# get admin pass
+kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
+```
 Enjoy!
