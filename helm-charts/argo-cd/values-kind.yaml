@@ -1,0 +1,42 @@
+global:
+  domain: argocd.local
+  logging:
+    format: json
+
+controller:
+  replicas: 1
+  resources:
+    limits:
+      cpu: 2
+      memory: 2Gi
+    requests:
+      cpu: 250m
+      memory: 2Gi
+
+server:
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    hosts:
+      - argocd.local
+    annotations:
+      cert-manager.io/cluster-issuer: "selfsigned-issuer"
+    tls:
+      - hosts:
+          - argocd.local
+        secretName: argocd-tls
+  service:
+    type: ClusterIP
+
+controller: 
+  enabled: true
+repoServer:
+  enabled: true
+dexServer:
+  enabled: false
+redis:
+  enabled: true
+
+configs:
+  params:
+    server.insecure: true
