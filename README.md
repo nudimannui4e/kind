@@ -34,5 +34,11 @@ Install nginx-ingress:
 kubectl apply -f infra/nginx/deploy.yaml
 ```
 
+Install Gitea:
+```bash
+cd helm-chart/gitea/
+kubectl create ns gitea
+helm -n gitea install gitea . -f values-kind.yaml
+```
 
 Enjoy!
