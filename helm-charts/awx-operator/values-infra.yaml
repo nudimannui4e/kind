@@ -1,0 +1,28 @@
+AWX:
+  enabled: true
+  name: awx
+  namespace: awx-helm
+  spec:
+    admin_user: admin
+    admin_password_secret: awx-admin-password
+    service_type: ClusterIP
+    ingress_type: ingress
+    ingress_hosts:
+      - hostname: awx-helm.local
+    ingress_annotations: |
+      kubernetes.io/ingress.class: nginx
+      nginx.ingress.kubernetes.io/rewrite-target: /
+      nginx.ingress.kubernetes.io/ssl-redirect: "false"
+
+    image: ghcr.io/ansible/awx
+    image_version: "23.6.0"
+
+  postgres:
+    enabled: true
+    host: postgres15-postgresql.awx-helm.svc.cluster.local
+    port: 5432
+    username: awx
+    password: awxpass123
+    dbName: awx
+    sslmode: disable
+    type: unmanaged
